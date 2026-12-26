@@ -1,0 +1,133 @@
+import { useState } from "react";
+import {
+  Chart as ChartJS,
+  ArcElement,
+  Tooltip,
+  Legend,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+} from "chart.js";
+
+import { Pie, Bar } from "react-chartjs-2";
+
+ChartJS.register(
+  ArcElement,
+  Tooltip,
+  Legend,
+  CategoryScale,
+  LinearScale,
+  BarElement
+);
+
+function Reports({ transactions }) {
+  const [selectedMonth, setSelectedMonth] = useState(
+    new Date().toISOString().slice(0, 7)
+  );
+
+  const monthlyTransactions = transactions.filter(
+    (item) => item.date?.slice(0, 7) === selectedMonth
+  );
+
+  const income = monthlyTransactions
+    .filter((item) => item.type === "income")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const expenses = monthlyTransactions
+    .filter((item) => item.type === "expense")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const categories = {};
+
+  monthlyTransactions
+    .filter((item) => item.type === "expense")
+    .forEach((item) => {
+      categories[item.category] =
+        (categories[item.category] || 0) + Number(item.amount);
+    });
+
+  const pieData = {
+    labels: Object.keys(categories),
+    datasets: [
+      {
+        data: Object.values(categories),
+        backgroundColor: [
+          "#ff7900",
+          "#ff3030",
+          "#ffb000",
+          "#a83232",
+          "#773300",
+          "#d65c00",
+        ],
+        borderWidth: 2,
+      },
+    ],
+  };
+
+  const barData = {
+    labels: ["Income", "Expenses"],
+    datasets: [
+      {
+        label: "Amount (Rs.)",
+        data: [income, expenses],
+        backgroundColor: ["#ff7900", "#ff3030"],
+        borderRadius: 8,
+      },
+    ],
+  };
+
+  return (
+    <div className="reports-page">
+      <div className="reports-header">
+        <div>
+          <h1>Monthly Reports</h1>
+          <p>Track your monthly financial performance.</p>
+        </div>
+
+        <input
+          type="month"
+          value={selectedMonth}
+          onChange={(e) => setSelectedMonth(e.target.value)}
+        />
+      </div>
+
+      <div className="report-cards">
+        <div className="report-card income-report">
+          <h3>Total Income</h3>
+          <h2>Rs. {income.toLocaleString("en-PK")}</h2>
+        </div>
+
+        <div className="report-card expense-report">
+          <h3>Total Expenses</h3>
+          <h2>Rs. {expenses.toLocaleString("en-PK")}</h2>
+        </div>
+
+        <div className="report-card balance-report">
+          <h3>Net Balance</h3>
+          <h2>
+            Rs. {(income - expenses).toLocaleString("en-PK")}
+          </h2>
+        </div>
+      </div>
+
+      <div className="report-charts">
+        <div className="chart-box">
+          <h2>Income vs Expenses</h2>
+          <Bar data={barData} />
+        </div>
+
+        <div className="chart-box">
+          <h2>Expenses by Category</h2>
+
+          {Object.keys(categories).length > 0 ? (
+            <Pie data={pieData} />
+          ) : (
+            <p>No expense data for this month.</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Reports;
