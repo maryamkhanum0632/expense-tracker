@@ -1,16 +1,106 @@
-# React + Vite
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A frontend-only expense management application built with React. Track income and expenses, manage transactions, and view spending insights through charts.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Dashboard with total balance, income, and expense summaries
+- Add, edit, and delete transactions
+- Organize transactions by category
+- Reports and visual spending insights with Chart.js
+- Browser localStorage for saving transaction data
+- Responsive React interface
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 and Vite
+- Chart.js and react-chartjs-2
+- HTML and CSS
+- Browser localStorage
+- Docker and Nginx
+- Docker Compose
+- GitHub Actions
+- Jenkins
 
-## Expanding the ESLint configuration
+## System Architecture
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```mermaid
+flowchart TD
+    A[User] --> B[Web Browser]
+    B --> C[React Expense Tracker]
+    C --> D[Dashboard]
+    C --> E[Transaction Management]
+    C --> F[Reports and Charts]
+    E --> G[Browser localStorage]
+    G --> E
+    F --> H[Chart.js]
+    I[GitHub Repository] --> J[GitHub Actions CI]
+    I --> K[Jenkins Pipeline]
+    J --> L[Build and Docker Image]
+    K --> L
+    L --> M[Docker Image]
+    M --> N[Docker Compose]
+    N --> O[Nginx Container]
+    O --> P[Application on Port 8088]
+    P --> B
+```
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+## Build for Production
+
+```bash
+npm ci
+npm run build
+```
+
+The production build is generated in the `dist/` directory.
+
+## Run with Docker Compose
+
+```bash
+docker compose up -d --build
+```
+
+Open `http://localhost:8088` in your browser.
+
+To stop the application:
+
+```bash
+docker compose down
+```
+
+## CI/CD
+
+- **GitHub Actions:** Runs on pushes and pull requests targeting `main`. It installs dependencies, builds the React application, and builds the Docker image.
+- **Jenkins:** Checks out the repository, installs dependencies, builds the React application, and builds a Docker image.
+
+## Data Storage
+
+This is a frontend-only project. Transaction data is stored in the browser's localStorage; no backend API or server-side database is used.
+
+## Project Structure
+
+```text
+expense-tracker/
+├── .github/workflows/ci.yml
+├── public/
+├── screenshots/
+├── src/
+├── Dockerfile
+├── compose.yaml
+├── Jenkinsfile
+├── package.json
+└── README.md
+```
+
+## Purpose
+
+This project demonstrates frontend application containerization and basic CI/CD automation using Docker, Docker Compose, GitHub Actions, and Jenkins.
